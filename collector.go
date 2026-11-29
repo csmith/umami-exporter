@@ -71,12 +71,7 @@ func NewUmamiCollectorWithDB(db DatabaseInterface, websiteID string) *UmamiColle
 			[]string{"url_path", "referrer_domain", "browser", "os", "device", "country"},
 			nil,
 		),
-		pagesPerVisitDesc: prometheus.NewDesc(
-			"umami_pages_per_visit",
-			"Number of pages viewed per visit",
-			nil,
-			nil,
-		),
+		pagesPerVisitDesc: prometheus.NewDesc("umami_pages_per_visit", "Number of pages viewed per visit", nil, nil),
 	}
 }
 
@@ -173,12 +168,7 @@ func (c *UmamiCollector) collectPagesPerVisit(ch chan<- prometheus.Metric) {
 	}
 
 	if totalCount > 0 {
-		metric, err := prometheus.NewConstHistogram(
-			c.pagesPerVisitDesc,
-			totalCount,
-			totalSum,
-			buckets,
-		)
+		metric, err := prometheus.NewConstHistogram(c.pagesPerVisitDesc, totalCount, totalSum, buckets)
 		if err != nil {
 			slog.Error("failed to create pages per visit histogram", "error", err)
 			return
