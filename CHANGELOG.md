@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Shut down gracefully on interrupt or termination, and time out clients
+  that are slow to send request headers
+
 ## 1.1.2 - 2026-11-12
 
 - Update to Go 1.27.4

@@ -1,12 +1,16 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"log/slog"
 	"net/http"
 	"os"
+	"os/signal"
+	"syscall"
 
+	xhttp "chameth.com/x/http"
 	"github.com/csmith/envflag/v2"
 	"github.com/csmith/slogflags"
 	"github.com/prometheus/client_golang/prometheus"
@@ -45,12 +49,18 @@ func main() {
 
 	prometheus.MustRegister(collector)
 
-	http.Handle("/metrics", promhttp.Handler())
+	mux := http.NewServeMux()
+	mux.Handle("/metrics", promhttp.Handler())
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
 	addr := fmt.Sprintf(":%d", *port)
 	slog.Info("starting server", "addr", addr)
 
-	if err := http.ListenAndServe(addr, nil); err != nil {
+	server := &http.Server{Addr: addr, Handler: mux}
+	if err := xhttp.ListenAndServe(ctx, server); err != nil {
 		slog.Error("server failed", "error", err)
+		os.Exit(1)
 	}
 }
