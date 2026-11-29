@@ -2,3 +2,4 @@
 .data
 umami-exporter
 docker-compose.yml
+.claude/settings.local.json
