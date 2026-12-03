@@ -8,7 +8,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     mkdir -p /notices; \
     go tool gocredits -skip-missing . > /notices/CREDITS;
 
-FROM ghcr.io/greboid/dockerbase/nonroot:1.20261022.0
+FROM ghcr.io/greboid/dockerbase/nonroot:1.20261105.0
 COPY --from=build /go/bin/umami-exporter /umami-exporter
 COPY --from=build /notices /notices
 ENTRYPOINT ["/umami-exporter"]
