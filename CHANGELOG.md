@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.1.3 - 2026-12-11
 
 - Shut down gracefully on interrupt or termination, and time out clients
   that are slow to send request headers
+- Update to Go 1.27.5 (GO-2026-7051, CVE-2026-97044)
+- Dependency updates
 
 ## 1.1.2 - 2026-11-12
 
